@@ -5,13 +5,20 @@ import WorldMap from '../components/WorldMap';
 export default function Index() {
     const [showMountains, setShowMountains] = useState(false);
     const [showAnimals, setShowAnimals] = useState(false);
+    const [showCities, setShowCities] = useState(false);
+    const [showLandmarks, setShowLandmarks] = useState(false);
 
     return (
         <View style={styles.container}>
             <Text style={styles.title}>Dünya Atlası</Text>
             <Text style={styles.subtitle}>Keşfetmek için bir kıtaya dokun!</Text>
             <View style={styles.mapContainer}>
-                <WorldMap showMountains={showMountains} showAnimals={showAnimals} />
+                <WorldMap
+                    showMountains={showMountains}
+                    showAnimals={showAnimals}
+                    showCities={showCities}
+                    showLandmarks={showLandmarks}
+                />
             </View>
 
             {/* Floating Control Bar */}
@@ -36,6 +43,28 @@ export default function Index() {
                         <Text style={styles.toggleIcon}>🐘</Text>
                         <Text style={[styles.toggleText, showAnimals && styles.toggleTextActive]}>
                             {showAnimals ? 'Hayvanları Gizle' : 'Hayvanlar'}
+                        </Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                        style={[styles.toggleButton, showCities && styles.toggleButtonActive]}
+                        onPress={() => setShowCities(!showCities)}
+                        activeOpacity={0.8}
+                    >
+                        <Text style={styles.toggleIcon}>🏙️</Text>
+                        <Text style={[styles.toggleText, showCities && styles.toggleTextActive]}>
+                            {showCities ? 'Şehirleri Gizle' : 'Şehirler'}
+                        </Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                        style={[styles.toggleButton, showLandmarks && styles.toggleButtonActive]}
+                        onPress={() => setShowLandmarks(!showLandmarks)}
+                        activeOpacity={0.8}
+                    >
+                        <Text style={styles.toggleIcon}>🏛️</Text>
+                        <Text style={[styles.toggleText, showLandmarks && styles.toggleTextActive]}>
+                            {showLandmarks ? 'Simgeleri Gizle' : 'Simgeler'}
                         </Text>
                     </TouchableOpacity>
                 </ScrollView>

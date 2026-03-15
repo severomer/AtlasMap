@@ -3,7 +3,7 @@ import React from 'react';
 import { Dimensions, StyleSheet } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
-import Svg, { G, Path, Polygon, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, G, Path, Polygon, Text as SvgText } from 'react-native-svg';
 import { continents } from '../data/continents';
 
 const { width } = Dimensions.get('window');
@@ -22,9 +22,11 @@ const paths = {
 interface WorldMapProps {
     showMountains?: boolean;
     showAnimals?: boolean;
+    showCities?: boolean;
+    showLandmarks?: boolean;
 }
 
-export default function WorldMap({ showMountains = false, showAnimals = false }: WorldMapProps) {
+export default function WorldMap({ showMountains = false, showAnimals = false, showCities = false, showLandmarks = false }: WorldMapProps) {
     const router = useRouter();
 
     const scale = useSharedValue(1);
@@ -81,6 +83,18 @@ export default function WorldMap({ showMountains = false, showAnimals = false }:
                     return (
                         <G key={`markers-${continent.id}`}>
 
+                            {/* Landmark rendering */}
+                            {showLandmarks && continent.landmarks?.map((landmark) => (
+                                <G key={`landmark-${landmark.id}`}>
+                                    <SvgText x={landmark.mapX} y={landmark.mapY} fontSize="4" textAnchor="middle">
+                                        {landmark.emoji}
+                                    </SvgText>
+                                    <SvgText x={landmark.mapX} y={landmark.mapY + 2.5} fontSize="1.8" fill="#111" textAnchor="middle" fontWeight="bold">
+                                        {landmark.name}
+                                    </SvgText>
+                                </G>
+                            ))}
+
                             {/* Mountain rendering */}
                             {showMountains && continent.highestMountain && (
                                 <G>
@@ -99,6 +113,16 @@ export default function WorldMap({ showMountains = false, showAnimals = false }:
                                     </SvgText>
                                     <SvgText x={continent.highestMountain.mapX} y={continent.highestMountain.mapY + 5} fontSize="1.8" fill="#555" textAnchor="middle">
                                         {continent.highestMountain.height}
+                                    </SvgText>
+                                </G>
+                            )}
+
+                            {/* City rendering */}
+                            {showCities && continent.biggestCity && (
+                                <G>
+                                    <Circle cx={continent.biggestCity.mapX} cy={continent.biggestCity.mapY} r="1.5" fill="#FF5252" stroke="#FFF" strokeWidth="0.5" />
+                                    <SvgText x={continent.biggestCity.mapX} y={continent.biggestCity.mapY + 2.5} fontSize="2.5" fill="#C62828" textAnchor="middle" fontWeight="bold">
+                                        {continent.biggestCity.name}
                                     </SvgText>
                                 </G>
                             )}
