@@ -1,31 +1,24 @@
-export interface Animal {
+export interface Landmark {
     id: string;
     name: string;
     emoji: string;
-    mapX: number; // SVG Placement
-    mapY: number; // SVG Placement
-}
-
-export interface Mountain {
-    name: string;
-    height: string;
     mapX: number; // For SVG placement
-    mapY: number;
+    mapY: number; // For SVG placement
 }
 
 export interface City {
     name: string;
     population: string;
     mapX: number; // For SVG placement
-    mapY: number;
+    mapY: number; // For SVG placement
 }
 
-export interface Landmark {
+export interface Animal {
     id: string;
     name: string;
     emoji: string;
     mapX: number; // For SVG placement
-    mapY: number;
+    mapY: number; // For SVG placement
 }
 
 export interface Continent {
@@ -34,50 +27,55 @@ export interface Continent {
     color: string;
     description: string;
     funFact: string;
-    highestMountain: Mountain;
-    biggestCity: City;
+    highestMountain?: {
+        name: string;
+        height: string;
+        mapX: number;
+        mapY: number;
+    };
+    biggestCity?: City;
     animals: Animal[];
-    landmarks: Landmark[];
+    landmarks?: Landmark[];
 }
 
 export const continents: Record<string, Continent> = {
     na: {
         id: 'na',
         name: 'Kuzey Amerika',
-        color: '#FFB3BA',
-        description: 'Kuzey Amerika kıtası, büyük gölleri ve ormanları ile ünlüdür.',
-        funFact: 'Dünyanın en büyük kanyonu olan Büyük Kanyon bu kıtadadır!',
-        highestMountain: { name: 'Denali', height: '6.190 m', mapX: 10, mapY: 14 },
-        biggestCity: { name: 'Mexico City', population: '22M+', mapX: 18, mapY: 38 },
+        color: '#4CAF50',
+        description: 'Kuzey Amerika, devasa gölleri, yüksek dağları ve modern şehirleriyle bilinir.',
+        funFact: 'Dünyanın en büyük tatlı su gölü sistemi olan Büyük Göller buradadır.',
+        highestMountain: { name: 'Denali', height: '6.190 m', mapX: 12, mapY: 18 },
+        biggestCity: { name: 'Mexico City', population: '22M+', mapX: 22, mapY: 42 },
         animals: [
-            { id: '1', name: 'Boz Ayı', emoji: '🐻', mapX: 22, mapY: 22 },
-            { id: '2', name: 'Kel Kartal', emoji: '🦅', mapX: 28, mapY: 30 },
+            { id: '1', name: 'Boz Ayı', emoji: '🐻', mapX: 28, mapY: 22 },
+            { id: '2', name: 'Kel Kartal', emoji: '🦅', mapX: 18, mapY: 28 },
         ],
         landmarks: [
-            { id: 'l1', name: 'Özgürlük Anıtı', emoji: '🗽', mapX: 30, mapY: 30 }
-        ],
+            { id: 'l1', name: 'Özgürlük Anıtı', emoji: '🗽', mapX: 35, mapY: 33 }
+        ]
     },
     sa: {
         id: 'sa',
         name: 'Güney Amerika',
-        color: '#FFDFBA',
-        description: 'Güney Amerika, devasa yağmur ormanlarına ve nehirlere ev sahipliği yapar.',
-        funFact: 'Amazon Yağmur Ormanları dünyanın akciğerleri olarak bilinir!',
-        highestMountain: { name: 'Aconcagua', height: '6.960 m', mapX: 28, mapY: 60 },
-        biggestCity: { name: 'São Paulo', population: '22M+', mapX: 36, mapY: 58 },
+        color: '#FDD835',
+        description: 'Güney Amerika, Amazon Yağmur Ormanları ve And Dağları\'na ev sahipliği yapar.',
+        funFact: 'Amazon Nehri, dünyanın en büyük su hacmine sahip nehridir.',
+        highestMountain: { name: 'Aconcagua', height: '6.960 m', mapX: 28, mapY: 65 },
+        biggestCity: { name: 'São Paulo', population: '22M+', mapX: 38, mapY: 65 },
         animals: [
-            { id: '3', name: 'Papağan', emoji: '🦜', mapX: 32, mapY: 50 },
-            { id: '4', name: 'Lama', emoji: '🦙', mapX: 28, mapY: 55 },
+            { id: '3', name: 'Papağan', emoji: '🦜', mapX: 35, mapY: 55 },
+            { id: '4', name: 'Lama', emoji: '🦙', mapX: 28, mapY: 60 },
         ],
         landmarks: [
-            { id: 'l2', name: 'Kurtarıcı İsa', emoji: '🗽', mapX: 38, mapY: 56 },
-            { id: 'l3', name: 'Machu Picchu', emoji: '🏔️', mapX: 28, mapY: 52 }
+            { id: 'l2', name: 'Kurtarıcı İsa', emoji: '🗽', mapX: 38, mapY: 60 },
+            { id: 'l3', name: 'Machu Picchu', emoji: '🏔️', mapX: 28, mapY: 55 }
         ]
     },
     eu: {
         id: 'eu',
         name: 'Avrupa',
-        color: '#FFFFBA',
+        color: '#2196F3',
         description: 'Avrupa küçük bir kıta olsa da, pek çok farklı ülkeye ve kültüre sahiptir.',
         funFact: "Avrupa'da 40'tan fazla ülke bulunur!",
         highestMountain: { name: 'Elbruz', height: '5.642 m', mapX: 62, mapY: 22 },
@@ -95,67 +93,67 @@ export const continents: Record<string, Continent> = {
     af: {
         id: 'af',
         name: 'Afrika',
-        color: '#BDB2FF',
-        description: 'Afrika sıcak çölleri ve büyük savanları ile bilinir.',
-        funFact: "Dünyanın en uzun nehri olan Nil Nehri Afrika'dadır.",
-        highestMountain: { name: 'Kilimanjaro', height: '5.895 m', mapX: 58, mapY: 50 },
-        biggestCity: { name: 'Lagos', population: '21M+', mapX: 50, mapY: 45 },
+        color: '#FF9800',
+        description: 'Afrika geniş savanları, vahşi yaşamı ve Sahra Çölü ile ünlüdür.',
+        funFact: 'İnsanoğlunun kökeninin Afrika olduğu düşünülmektedir.',
+        highestMountain: { name: 'Kilimanjaro', height: '5.895 m', mapX: 62, mapY: 55 },
+        biggestCity: { name: 'Lagos', population: '21M+', mapX: 48, mapY: 52 },
         animals: [
-            { id: '7', name: 'Aslan', emoji: '🦁', mapX: 53, mapY: 48 },
-            { id: '8', name: 'Zürafa', emoji: '🦒', mapX: 58, mapY: 52 },
-            { id: '9', name: 'Fil', emoji: '🐘', mapX: 52, mapY: 55 },
+            { id: '7', name: 'Aslan', emoji: '🦁', mapX: 55, mapY: 45 },
+            { id: '8', name: 'Zürafa', emoji: '🦒', mapX: 60, mapY: 60 },
+            { id: '9', name: 'Fil', emoji: '🐘', mapX: 50, mapY: 65 },
         ],
         landmarks: [
-            { id: 'l7', name: 'Giza Piramitleri', emoji: '🔺', mapX: 56, mapY: 38 }
+            { id: 'l7', name: 'Giza Piramitleri', emoji: '🔺', mapX: 60, mapY: 42 }
         ]
     },
     as: {
         id: 'as',
         name: 'Asya',
-        color: '#BAFFC9',
-        description: 'Asya dünyanın en büyük ve en kalabalık kıtasıdır!',
-        funFact: "Dünyanın en yüksek dağı olan Everest Tepesi Asya'dadır.",
-        highestMountain: { name: 'Everest', height: '8.848 m', mapX: 72, mapY: 32 },
-        biggestCity: { name: 'Tokyo', population: '37M+', mapX: 86, mapY: 28 },
+        color: '#E91E63',
+        description: 'Asya dünyanın en büyük ve en kalabalık kıtasıdır.',
+        funFact: 'Dünyanın en yüksek noktası olan Everest Dağı burada yer alır.',
+        highestMountain: { name: 'Everest', height: '8.848 m', mapX: 72, mapY: 35 },
+        biggestCity: { name: 'Tokyo', population: '37M+', mapX: 90, mapY: 30 },
         animals: [
-            { id: '10', name: 'Panda', emoji: '🐼', mapX: 78, mapY: 30 },
-            { id: '11', name: 'Kaplan', emoji: '🐅', mapX: 74, mapY: 36 },
+            { id: '10', name: 'Panda', emoji: '🐼', mapX: 82, mapY: 35 },
+            { id: '11', name: 'Kaplan', emoji: '🐅', mapX: 75, mapY: 45 },
         ],
         landmarks: [
-            { id: 'l8', name: 'Çin Seddi', emoji: '🏯', mapX: 79, mapY: 26 },
-            { id: 'l9', name: 'Taç Mahal', emoji: '🕌', mapX: 70, mapY: 35 }
+            { id: 'l8', name: 'Çin Seddi', emoji: '🏯', mapX: 85, mapY: 28 },
+            { id: 'l9', name: 'Taç Mahal', emoji: '🕌', mapX: 72, mapY: 40 }
         ]
     },
     oc: {
         id: 'oc',
-        name: 'Avustralya / Okyanusya',
-        color: '#BAE1FF',
+        name: 'Okyanusya',
+        color: '#9C27B0',
         description: 'Avustralya hem bir ülke hem de bir kıtadır. Çevresinde birçok ada bulunur.',
         funFact: 'Sadece bu kıtada yaşayan eşsiz zıplayan hayvanlar vardır!',
-        highestMountain: { name: 'Puncak Jaya', height: '4.884 m', mapX: 84, mapY: 52 },
+        highestMountain: { name: 'Puncak Jaya', height: '4.884 m', mapX: 85, mapY: 52 },
         biggestCity: { name: 'Sidney', population: '5M+', mapX: 92, mapY: 56 },
         animals: [
-            { id: '12', name: 'Kanguru', emoji: '🦘', mapX: 88, mapY: 56 },
-            { id: '13', name: 'Koala', emoji: '🐨', mapX: 90, mapY: 54 },
+            { id: '12', name: 'Kanguru', emoji: '🦘', mapX: 88, mapY: 58 },
+            { id: '13', name: 'Koala', emoji: '🐨', mapX: 92, mapY: 53 },
         ],
         landmarks: [
-            { id: 'l10', name: 'Sidney Opera Binası', emoji: '🏛️', mapX: 93, mapY: 55 }
+            { id: 'l10', name: 'Sidney Opera Binası', emoji: '🏛️', mapX: 93, mapY: 56 }
         ]
     },
     an: {
         id: 'an',
         name: 'Antarktika',
-        color: '#E0E0E0',
-        description: 'Antarktika dünyanın en soğuk, en rüzgarlı ve en buzlu kıtasıdır.',
-        funFact: 'Burada buzların kalınlığı yer yer 4 kilometreye ulaşabilir!',
-        highestMountain: { name: 'Vinson Dağı', height: '4.892 m', mapX: 45, mapY: 96 },
-        biggestCity: { name: 'McMurdo Üssü', population: '1K', mapX: 55, mapY: 98 },
+        color: '#B0BEC5',
+        description: 'Antarktika dünyanın en soğuk, en rüzgarlı ve en kuru kıtasıdır.',
+        funFact: 'Burada hiç yerli insan yaşamaz, sadece bilim insanları ziyaret eder!',
+        highestMountain: { name: 'Vinson Dağı', height: '4.892 m', mapX: 48, mapY: 94 },
+        biggestCity: { name: 'McMurdo Üssü', population: '1K', mapX: 55, mapY: 96 },
         animals: [
-            { id: '14', name: 'Penguen', emoji: '🐧', mapX: 40, mapY: 94 },
-            { id: '15', name: 'Fok', emoji: '🦭', mapX: 60, mapY: 95 },
+            { id: '14', name: 'Penguen', emoji: '🐧', mapX: 43, mapY: 95 },
+            { id: '15', name: 'Fok', emoji: '🦭', mapX: 58, mapY: 95 },
         ],
         landmarks: [
-            { id: 'l11', name: 'Güney Kutbu', emoji: '📍', mapX: 50, mapY: 96 }
+            { id: 'l11', name: 'Güney Kutbu', emoji: '📍', mapX: 50, mapY: 95 }
         ]
-    },
+    }
 };

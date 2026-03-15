@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import React from 'react';
+import React, { forwardRef, useImperativeHandle } from 'react';
 import { Dimensions, StyleSheet } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
@@ -26,7 +26,11 @@ interface WorldMapProps {
     showLandmarks?: boolean;
 }
 
-export default function WorldMap({ showMountains = false, showAnimals = false, showCities = false, showLandmarks = false }: WorldMapProps) {
+export interface WorldMapRef {
+    reset: () => void;
+}
+
+const WorldMap = forwardRef<WorldMapRef, WorldMapProps>(({ showMountains = false, showAnimals = false, showCities = false, showLandmarks = false }, ref) => {
     const router = useRouter();
 
     const scale = useSharedValue(1);
@@ -35,6 +39,17 @@ export default function WorldMap({ showMountains = false, showAnimals = false, s
     const translateY = useSharedValue(0);
     const savedTranslateX = useSharedValue(0);
     const savedTranslateY = useSharedValue(0);
+
+    useImperativeHandle(ref, () => ({
+        reset: () => {
+            scale.value = withSpring(1);
+            savedScale.value = 1;
+            translateX.value = withSpring(0);
+            translateY.value = withSpring(0);
+            savedTranslateX.value = 0;
+            savedTranslateY.value = 0;
+        }
+    }));
 
     const handlePress = (id: string, e?: any) => {
         // Prevent routing if we are in the middle of a gesture, to avoid accidental taps
@@ -198,7 +213,9 @@ export default function WorldMap({ showMountains = false, showAnimals = false, s
             </GestureDetector>
         </GestureHandlerRootView>
     );
-}
+});
+
+export default WorldMap;
 
 const styles = StyleSheet.create({
     container: {

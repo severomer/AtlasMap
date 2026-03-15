@@ -1,12 +1,17 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import WorldMap from '../components/WorldMap';
+import WorldMap, { WorldMapRef } from '../components/WorldMap';
 
 export default function Index() {
     const [showMountains, setShowMountains] = useState(false);
     const [showAnimals, setShowAnimals] = useState(false);
     const [showCities, setShowCities] = useState(false);
     const [showLandmarks, setShowLandmarks] = useState(false);
+    const mapRef = useRef<WorldMapRef>(null);
+
+    const handleReset = () => {
+        mapRef.current?.reset();
+    };
 
     return (
         <View style={styles.container}>
@@ -14,6 +19,7 @@ export default function Index() {
             <Text style={styles.subtitle}>Keşfetmek için bir kıtaya dokun!</Text>
             <View style={styles.mapContainer}>
                 <WorldMap
+                    ref={mapRef}
                     showMountains={showMountains}
                     showAnimals={showAnimals}
                     showCities={showCities}
@@ -66,6 +72,15 @@ export default function Index() {
                         <Text style={[styles.toggleText, showLandmarks && styles.toggleTextActive]}>
                             {showLandmarks ? 'Simgeleri Gizle' : 'Simgeler'}
                         </Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                        style={[styles.toggleButton, styles.resetButton]}
+                        onPress={handleReset}
+                        activeOpacity={0.8}
+                    >
+                        <Text style={styles.toggleIcon}>🔄</Text>
+                        <Text style={styles.toggleText}>Sıfırla</Text>
                     </TouchableOpacity>
                 </ScrollView>
             </View>
@@ -144,5 +159,9 @@ const styles = StyleSheet.create({
     },
     toggleTextActive: {
         color: '#FFF',
+    },
+    resetButton: {
+        backgroundColor: '#FF9800', // Orange for reset
+        borderColor: '#F57C00',
     }
 });
