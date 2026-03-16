@@ -1,5 +1,7 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Modal, Pressable, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import WorldMap, { WorldMapRef } from '../components/WorldMap';
 
 export default function Index() {
@@ -7,16 +9,31 @@ export default function Index() {
     const [showAnimals, setShowAnimals] = useState(false);
     const [showCities, setShowCities] = useState(false);
     const [showLandmarks, setShowLandmarks] = useState(false);
+    const [settingsVisible, setSettingsVisible] = useState(false);
     const mapRef = useRef<WorldMapRef>(null);
+    const { t, i18n } = useTranslation();
 
     const handleReset = () => {
         mapRef.current?.reset();
     };
 
+    const changeLanguage = (lng: string) => {
+        i18n.changeLanguage(lng);
+        setSettingsVisible(false);
+    };
+
     return (
         <View style={styles.container}>
-            <Text style={styles.title}>Dünya Atlası</Text>
-            <Text style={styles.subtitle}>Keşfetmek için bir kıtaya dokun!</Text>
+            {/* Settings Button */}
+            <TouchableOpacity
+                style={styles.settingsButton}
+                onPress={() => setSettingsVisible(true)}
+            >
+                <Ionicons name="settings-outline" size={28} color="#FFF" />
+            </TouchableOpacity>
+
+            <Text style={styles.title}>{t('app.title')}</Text>
+            <Text style={styles.subtitle}>{t('app.subtitle')}</Text>
             <View style={styles.mapContainer}>
                 <WorldMap
                     ref={mapRef}
@@ -37,7 +54,7 @@ export default function Index() {
                     >
                         <Text style={styles.toggleIcon}>⛰️</Text>
                         <Text style={[styles.toggleText, showMountains && styles.toggleTextActive]}>
-                            {showMountains ? 'Dağları Gizle' : 'Dağlar'}
+                            {showMountains ? t('controls.hideMountains') : t('controls.mountains')}
                         </Text>
                     </TouchableOpacity>
 
@@ -48,7 +65,7 @@ export default function Index() {
                     >
                         <Text style={styles.toggleIcon}>🐘</Text>
                         <Text style={[styles.toggleText, showAnimals && styles.toggleTextActive]}>
-                            {showAnimals ? 'Hayvanları Gizle' : 'Hayvanlar'}
+                            {showAnimals ? t('controls.hideAnimals') : t('controls.animals')}
                         </Text>
                     </TouchableOpacity>
 
@@ -59,7 +76,7 @@ export default function Index() {
                     >
                         <Text style={styles.toggleIcon}>🏙️</Text>
                         <Text style={[styles.toggleText, showCities && styles.toggleTextActive]}>
-                            {showCities ? 'Şehirleri Gizle' : 'Şehirler'}
+                            {showCities ? t('controls.hideCities') : t('controls.cities')}
                         </Text>
                     </TouchableOpacity>
 
@@ -70,7 +87,7 @@ export default function Index() {
                     >
                         <Text style={styles.toggleIcon}>🏛️</Text>
                         <Text style={[styles.toggleText, showLandmarks && styles.toggleTextActive]}>
-                            {showLandmarks ? 'Simgeleri Gizle' : 'Simgeler'}
+                            {showLandmarks ? t('controls.hideLandmarks') : t('controls.landmarks')}
                         </Text>
                     </TouchableOpacity>
 
@@ -80,10 +97,45 @@ export default function Index() {
                         activeOpacity={0.8}
                     >
                         <Text style={styles.toggleIcon}>🔄</Text>
-                        <Text style={styles.toggleText}>Sıfırla</Text>
+                        <Text style={styles.toggleText}>{t('app.reset')}</Text>
                     </TouchableOpacity>
                 </ScrollView>
             </View>
+
+            {/* Language Selection Modal */}
+            <Modal
+                animationType="fade"
+                transparent={true}
+                visible={settingsVisible}
+                onRequestClose={() => setSettingsVisible(false)}
+            >
+                <Pressable
+                    style={styles.modalOverlay}
+                    onPress={() => setSettingsVisible(false)}
+                >
+                    <View style={styles.modalContent}>
+                        <Text style={styles.modalTitle}>{t('app.selectLanguage')}</Text>
+
+                        <TouchableOpacity
+                            style={[styles.langOption, i18n.language === 'en' && styles.langOptionActive]}
+                            onPress={() => changeLanguage('en')}
+                        >
+                            <Text style={styles.langEmoji}>🇺🇸</Text>
+                            <Text style={styles.langText}>English</Text>
+                            {i18n.language === 'en' && <Ionicons name="checkmark-circle" size={24} color="#4CAF50" />}
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                            style={[styles.langOption, (i18n.language === 'tr' || i18n.language.startsWith('tr')) && styles.langOptionActive]}
+                            onPress={() => changeLanguage('tr')}
+                        >
+                            <Text style={styles.langEmoji}>🇹🇷</Text>
+                            <Text style={styles.langText}>Türkçe</Text>
+                            {(i18n.language === 'tr' || i18n.language.startsWith('tr')) && <Ionicons name="checkmark-circle" size={24} color="#4CAF50" />}
+                        </TouchableOpacity>
+                    </View>
+                </Pressable>
+            </Modal>
         </View>
     );
 }
@@ -163,5 +215,62 @@ const styles = StyleSheet.create({
     resetButton: {
         backgroundColor: '#FF9800', // Orange for reset
         borderColor: '#F57C00',
+    },
+    settingsButton: {
+        position: 'absolute',
+        top: 60,
+        right: 20,
+        zIndex: 10,
+        backgroundColor: 'rgba(0,0,0,0.2)',
+        padding: 10,
+        borderRadius: 25,
+    },
+    modalOverlay: {
+        flex: 1,
+        backgroundColor: 'rgba(0,0,0,0.5)',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    modalContent: {
+        backgroundColor: '#FFF',
+        borderRadius: 20,
+        padding: 25,
+        width: '80%',
+        alignItems: 'center',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 10 },
+        shadowOpacity: 0.3,
+        shadowRadius: 20,
+        elevation: 10,
+    },
+    modalTitle: {
+        fontSize: 22,
+        fontWeight: 'bold',
+        marginBottom: 20,
+        color: '#333',
+    },
+    langOption: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        width: '100%',
+        padding: 15,
+        borderRadius: 12,
+        marginBottom: 10,
+        backgroundColor: '#F5F5F5',
+    },
+    langOptionActive: {
+        backgroundColor: '#E8F5E9',
+        borderWidth: 1,
+        borderColor: '#4CAF50',
+    },
+    langEmoji: {
+        fontSize: 24,
+        marginRight: 15,
+    },
+    langText: {
+        fontSize: 18,
+        fontWeight: '600',
+        color: '#333',
+        flex: 1,
     }
 });

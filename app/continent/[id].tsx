@@ -1,4 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import InfoCard from '../../components/InfoCard';
 import { continents } from '../../data/continents';
@@ -6,15 +7,16 @@ import { continents } from '../../data/continents';
 export default function ContinentScreen() {
     const { id } = useLocalSearchParams();
     const router = useRouter();
+    const { t } = useTranslation();
 
     const continent = typeof id === 'string' ? continents[id] : undefined;
 
     if (!continent) {
         return (
             <View style={styles.center}>
-                <Text style={styles.errorText}>Kıta bulunamadı!</Text>
+                <Text style={styles.errorText}>{t('details.notFound')}</Text>
                 <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-                    <Text style={styles.backButtonText}>Geri Dön</Text>
+                    <Text style={styles.backButtonText}>{t('details.goBack')}</Text>
                 </TouchableOpacity>
             </View>
         );
@@ -22,28 +24,28 @@ export default function ContinentScreen() {
 
     return (
         <ScrollView style={[styles.container, { backgroundColor: continent.color }]} contentContainerStyle={styles.contentContainer}>
-            <Text style={styles.title}>{continent.name}</Text>
+            <Text style={styles.title}>{t(`continents.${id}.name`)}</Text>
 
             <InfoCard
-                title="Hakkında"
-                content={continent.description}
+                title={t('details.about')}
+                content={t(`continents.${id}.description`)}
                 emoji="🌍"
             />
 
             <InfoCard
-                title="Biliyor muydun?"
-                content={continent.funFact}
+                title={t('details.didYouKnow')}
+                content={t(`continents.${id}.funFact`)}
                 emoji="💡"
                 backgroundColor="#FFF9C4"
             />
 
             <View style={styles.animalsSection}>
-                <Text style={styles.sectionTitle}>Hayvanlar 🐾</Text>
+                <Text style={styles.sectionTitle}>{t('details.animals')} 🐾</Text>
                 <View style={styles.animalsGrid}>
                     {continent.animals.map(animal => (
                         <View key={animal.id} style={styles.animalItem}>
                             <Text style={styles.animalEmoji}>{animal.emoji}</Text>
-                            <Text style={styles.animalName}>{animal.name}</Text>
+                            <Text style={styles.animalName}>{t(`continents.${id}.animals.${animal.id}`)}</Text>
                         </View>
                     ))}
                 </View>

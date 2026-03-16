@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import React, { forwardRef, useImperativeHandle } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Dimensions, StyleSheet } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
@@ -32,6 +33,7 @@ export interface WorldMapRef {
 
 const WorldMap = forwardRef<WorldMapRef, WorldMapProps>(({ showMountains = false, showAnimals = false, showCities = false, showLandmarks = false }, ref) => {
     const router = useRouter();
+    const { t } = useTranslation();
 
     const scale = useSharedValue(1);
     const savedScale = useSharedValue(1);
@@ -105,7 +107,7 @@ const WorldMap = forwardRef<WorldMapRef, WorldMapProps>(({ showMountains = false
                                         {landmark.emoji}
                                     </SvgText>
                                     <SvgText x={landmark.mapX} y={landmark.mapY + 2.5} fontSize="1.8" fill="#111" textAnchor="middle" fontWeight="bold">
-                                        {landmark.name}
+                                        {t(`continents.${continent.id}.landmarks.${landmark.id}`)}
                                     </SvgText>
                                 </G>
                             ))}
@@ -124,7 +126,7 @@ const WorldMap = forwardRef<WorldMapRef, WorldMapProps>(({ showMountains = false
                                         fill="#E0F7FA"
                                     />
                                     <SvgText x={continent.highestMountain.mapX} y={continent.highestMountain.mapY + 3} fontSize="2.5" fill="#111" textAnchor="middle" fontWeight="bold">
-                                        {continent.highestMountain.name}
+                                        {t(`continents.${continent.id}.highestMountain`)}
                                     </SvgText>
                                     <SvgText x={continent.highestMountain.mapX} y={continent.highestMountain.mapY + 5} fontSize="1.8" fill="#555" textAnchor="middle">
                                         {continent.highestMountain.height}
@@ -137,7 +139,7 @@ const WorldMap = forwardRef<WorldMapRef, WorldMapProps>(({ showMountains = false
                                 <G>
                                     <Circle cx={continent.biggestCity.mapX} cy={continent.biggestCity.mapY} r="1.5" fill="#FF5252" stroke="#FFF" strokeWidth="0.5" />
                                     <SvgText x={continent.biggestCity.mapX} y={continent.biggestCity.mapY + 2.5} fontSize="2.5" fill="#C62828" textAnchor="middle" fontWeight="bold">
-                                        {continent.biggestCity.name}
+                                        {t(`continents.${continent.id}.biggestCity`)}
                                     </SvgText>
                                 </G>
                             )}
@@ -166,43 +168,43 @@ const WorldMap = forwardRef<WorldMapRef, WorldMapProps>(({ showMountains = false
                         {/* North America */}
                         <G onPress={() => handlePress('na')}>
                             <Path d={paths.na} fill={continents.na.color} stroke="#FFF" strokeWidth="4" transform="scale(0.10416)" />
-                            <SvgText x="25" y="24" fontSize="3" fill="#333" textAnchor="middle" fontWeight="bold">K. Amerika</SvgText>
+                            <SvgText x="25" y="24" fontSize="3" fill="#333" textAnchor="middle" fontWeight="bold">{t('continents.na.name')}</SvgText>
                         </G>
 
                         {/* South America */}
                         <G onPress={() => handlePress('sa')}>
                             <Path d={paths.sa} fill={continents.sa.color} stroke="#FFF" strokeWidth="4" transform="scale(0.10416)" />
-                            <SvgText x="32" y="55" fontSize="3" fill="#333" textAnchor="middle" fontWeight="bold">G. Amerika</SvgText>
+                            <SvgText x="32" y="55" fontSize="3" fill="#333" textAnchor="middle" fontWeight="bold">{t('continents.sa.name')}</SvgText>
                         </G>
 
                         {/* Europe */}
                         <G onPress={() => handlePress('eu')}>
                             <Path d={paths.eu} fill={continents.eu.color} stroke="#FFF" strokeWidth="4" transform="scale(0.10416)" />
-                            <SvgText x="56" y="23" fontSize="3" fill="#333" textAnchor="middle" fontWeight="bold">Avrupa</SvgText>
+                            <SvgText x="56" y="23" fontSize="3" fill="#333" textAnchor="middle" fontWeight="bold">{t('continents.eu.name')}</SvgText>
                         </G>
 
                         {/* Africa */}
                         <G onPress={() => handlePress('af')}>
                             <Path d={paths.af} fill={continents.af.color} stroke="#FFF" strokeWidth="4" transform="scale(0.10416)" />
-                            <SvgText x="55" y="47" fontSize="3" fill="#333" textAnchor="middle" fontWeight="bold">Afrika</SvgText>
+                            <SvgText x="55" y="47" fontSize="3" fill="#333" textAnchor="middle" fontWeight="bold">{t('continents.af.name')}</SvgText>
                         </G>
 
                         {/* Asia */}
                         <G onPress={() => handlePress('as')}>
                             <Path d={paths.as} fill={continents.as.color} stroke="#FFF" strokeWidth="4" transform="scale(0.10416)" />
-                            <SvgText x="75" y="28" fontSize="3" fill="#333" textAnchor="middle" fontWeight="bold">Asya</SvgText>
+                            <SvgText x="75" y="28" fontSize="3" fill="#333" textAnchor="middle" fontWeight="bold">{t('continents.as.name')}</SvgText>
                         </G>
 
                         {/* Oceania */}
                         <G onPress={() => handlePress('oc')}>
                             <Path d={paths.oc} fill={continents.oc.color} stroke="#FFF" strokeWidth="4" transform="scale(0.10416)" />
-                            <SvgText x="90" y="55" fontSize="2.5" fill="#333" textAnchor="middle" fontWeight="bold">Okyanusya</SvgText>
+                            <SvgText x="90" y="55" fontSize="2.5" fill="#333" textAnchor="middle" fontWeight="bold">{t('continents.oc.name')}</SvgText>
                         </G>
 
                         {/* Antarctica */}
                         <G onPress={() => handlePress('an')}>
                             <Path d={paths.an} fill={continents.an.color} stroke="#FFF" strokeWidth="5" transform="translate(12, 35) scale(0.08)" />
-                            <SvgText x="50" y="98" fontSize="3" fill="#333" textAnchor="middle" fontWeight="bold">Antarktika</SvgText>
+                            <SvgText x="50" y="98" fontSize="3" fill="#333" textAnchor="middle" fontWeight="bold">{t('continents.an.name')}</SvgText>
                         </G>
 
                         {/* Render any toggled interactive markers above the continents */}
