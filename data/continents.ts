@@ -2,23 +2,28 @@ export interface Landmark {
     id: string;
     name: string;
     emoji: string;
-    mapX: number; // For SVG placement
-    mapY: number; // For SVG placement
+    mapX: number;
+    mapY: number;
 }
 
 export interface City {
     name: string;
     population: string;
-    mapX: number; // For SVG placement
-    mapY: number; // For SVG placement
+    mapX: number;
+    mapY: number;
 }
 
 export interface Animal {
     id: string;
     name: string;
     emoji: string;
-    mapX: number; // For SVG placement
-    mapY: number; // For SVG placement
+    mapX: number;
+    mapY: number;
+}
+
+export interface Country {
+    id: string;
+    flag: string;
 }
 
 export interface Continent {
@@ -36,6 +41,7 @@ export interface Continent {
     biggestCity?: City;
     animals: Animal[];
     landmarks?: Landmark[];
+    countries?: Country[];
 }
 
 export const continents: Record<string, Continent> = {
@@ -53,6 +59,10 @@ export const continents: Record<string, Continent> = {
         ],
         landmarks: [
             { id: 'l1', name: 'Özgürlük Anıtı', emoji: '🗽', mapX: 35, mapY: 33 }
+        ],
+        countries: [
+            { id: 'usa', flag: '🇺🇸' },
+            { id: 'canada', flag: '🇨🇦' }
         ]
     },
     sa: {
@@ -70,6 +80,10 @@ export const continents: Record<string, Continent> = {
         landmarks: [
             { id: 'l2', name: 'Kurtarıcı İsa', emoji: '🗽', mapX: 38, mapY: 60 },
             { id: 'l3', name: 'Machu Picchu', emoji: '🏔️', mapX: 28, mapY: 55 }
+        ],
+        countries: [
+            { id: 'brazil', flag: '🇧🇷' },
+            { id: 'argentina', flag: '🇦🇷' }
         ]
     },
     eu: {
@@ -88,6 +102,10 @@ export const continents: Record<string, Continent> = {
             { id: 'l4', name: 'Eyfel Kulesi', emoji: '🗼', mapX: 51, mapY: 33 },
             { id: 'l5', name: 'Kolezyum', emoji: '🏟️', mapX: 55, mapY: 30 },
             { id: 'l6', name: 'Big Ben', emoji: '🏰', mapX: 50, mapY: 25 }
+        ],
+        countries: [
+            { id: 'germany', flag: '🇩🇪' },
+            { id: 'france', flag: '🇫🇷' }
         ]
     },
     af: {
@@ -105,6 +123,10 @@ export const continents: Record<string, Continent> = {
         ],
         landmarks: [
             { id: 'l7', name: 'Giza Piramitleri', emoji: '🔺', mapX: 60, mapY: 42 }
+        ],
+        countries: [
+            { id: 'nigeria', flag: '🇳🇬' },
+            { id: 'egypt', flag: '🇪🇬' }
         ]
     },
     as: {
@@ -122,6 +144,10 @@ export const continents: Record<string, Continent> = {
         landmarks: [
             { id: 'l8', name: 'Çin Seddi', emoji: '🏯', mapX: 85, mapY: 28 },
             { id: 'l9', name: 'Taç Mahal', emoji: '🕌', mapX: 72, mapY: 40 }
+        ],
+        countries: [
+            { id: 'china', flag: '🇨🇳' },
+            { id: 'india', flag: '🇮🇳' }
         ]
     },
     oc: {
@@ -138,6 +164,10 @@ export const continents: Record<string, Continent> = {
         ],
         landmarks: [
             { id: 'l10', name: 'Sidney Opera Binası', emoji: '🏛️', mapX: 93, mapY: 56 }
+        ],
+        countries: [
+            { id: 'australia', flag: '🇦🇺' },
+            { id: 'newzealand', flag: '🇳🇿' }
         ]
     },
     an: {
@@ -154,6 +184,7 @@ export const continents: Record<string, Continent> = {
         ],
         landmarks: [
             { id: 'l11', name: 'Güney Kutbu', emoji: '📍', mapX: 50, mapY: 95 }
-        ]
+        ],
+        countries: []
     }
 };

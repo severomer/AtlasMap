@@ -51,6 +51,23 @@ export default function ContinentScreen() {
                 </View>
             </View>
 
+            {continent.countries && continent.countries.length > 0 && (
+                <View style={styles.countriesSection}>
+                    <Text style={styles.sectionTitle}>{t('details.countries') || 'Ülkeler'} 🏳️</Text>
+                    <View style={styles.countriesGrid}>
+                        {continent.countries.map(country => (
+                            <TouchableOpacity
+                                key={country.id}
+                                style={styles.countryButton}
+                                onPress={() => router.push(`/country/${country.id}`)}
+                            >
+                                <Text style={styles.countryFlag}>{country.flag}</Text>
+                                <Text style={styles.countryName}>{t(`countries.${country.id}.name`)}</Text>
+                            </TouchableOpacity>
+                        ))}
+                    </View>
+                </View>
+            )}
         </ScrollView>
     );
 }
@@ -124,8 +141,40 @@ const styles = StyleSheet.create({
         marginBottom: 10,
     },
     animalName: {
-        fontSize: 20,
-        fontWeight: '600',
+        fontSize: 16,
+        fontWeight: 'bold',
         color: '#333',
     },
+    countriesSection: {
+        marginTop: 20,
+    },
+    countriesGrid: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'space-between',
+        marginTop: 15,
+    },
+    countryButton: {
+        backgroundColor: '#FFF',
+        borderRadius: 15,
+        padding: 15,
+        width: '48%',
+        marginBottom: 15,
+        alignItems: 'center',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+        elevation: 3,
+    },
+    countryFlag: {
+        fontSize: 40,
+        marginBottom: 10,
+    },
+    countryName: {
+        fontSize: 14,
+        fontWeight: 'bold',
+        color: '#333',
+        textAlign: 'center',
+    }
 });

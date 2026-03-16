@@ -26,7 +26,8 @@ const resources = {
                 "didYouKnow": "Did you know?",
                 "animals": "Animals",
                 "notFound": "Continent not found!",
-                "goBack": "Go Back"
+                "goBack": "Go Back",
+                "countries": "Countries"
             },
             "continents": {
                 "na": {
@@ -132,6 +133,98 @@ const resources = {
                         "l11": "South Pole"
                     }
                 }
+            },
+            "countries": {
+                "usa": {
+                    "name": "United States",
+                    "capital": "Washington, D.C.",
+                    "population": "331 Million",
+                    "area": "9.8 Million km²",
+                    "description": "A federal republic consisting of 50 states, known for its global economic and cultural influence."
+                },
+                "canada": {
+                    "name": "Canada",
+                    "capital": "Ottawa",
+                    "population": "38 Million",
+                    "area": "9.9 Million km²",
+                    "description": "The second-largest country in the world by total area, famous for its vast wilderness and natural beauty."
+                },
+                "brazil": {
+                    "name": "Brazil",
+                    "capital": "Brasília",
+                    "population": "214 Million",
+                    "area": "8.5 Million km²",
+                    "description": "The largest country in South America, home to the majority of the Amazon Rainforest."
+                },
+                "argentina": {
+                    "name": "Argentina",
+                    "capital": "Buenos Aires",
+                    "population": "45 Million",
+                    "area": "2.7 Million km²",
+                    "description": "Known for the Tango, its incredible beef, and the majestic Andes mountain range."
+                },
+                "germany": {
+                    "name": "Germany",
+                    "capital": "Berlin",
+                    "population": "83 Million",
+                    "area": "357,022 km²",
+                    "description": "A major European power with a rich history, known for its engineering and economic strength."
+                },
+                "france": {
+                    "name": "France",
+                    "capital": "Paris",
+                    "population": "67 Million",
+                    "area": "551,695 km²",
+                    "description": "World-renowned for its art, fashion, gastronomy, and the iconic Eiffel Tower."
+                },
+                "nigeria": {
+                    "name": "Nigeria",
+                    "capital": "Abuja",
+                    "population": "206 Million",
+                    "area": "923,768 km²",
+                    "description": "The most populous country in Africa, known as the 'Giant of Africa' for its large economy."
+                },
+                "egypt": {
+                    "name": "Egypt",
+                    "capital": "Cairo",
+                    "population": "102 Million",
+                    "area": "1 Million km²",
+                    "description": "A country linking northeast Africa with the Middle East, home to ancient pyramids and the Nile."
+                },
+                "china": {
+                    "name": "China",
+                    "capital": "Beijing",
+                    "population": "1.4 Billion",
+                    "area": "9.5 Million km²",
+                    "description": "One of the world's oldest civilizations and the most populous country on Earth."
+                },
+                "india": {
+                    "name": "India",
+                    "capital": "New Delhi",
+                    "population": "1.3 Billion",
+                    "area": "3.2 Million km²",
+                    "description": "The world's largest democracy, famous for its diverse culture and the Taj Mahal."
+                },
+                "australia": {
+                    "name": "Australia",
+                    "capital": "Canberra",
+                    "population": "25 Million",
+                    "area": "7.6 Million km²",
+                    "description": "A country and continent surrounded by the Indian and Pacific oceans, known for its unique wildlife."
+                },
+                "newzealand": {
+                    "name": "New Zealand",
+                    "capital": "Wellington",
+                    "population": "5 Million",
+                    "area": "268,021 km²",
+                    "description": "An island country in the southwestern Pacific Ocean, noted for its stunning natural landscapes."
+                }
+            },
+            "countryLabels": {
+                "capital": "Capital",
+                "population": "Population",
+                "area": "Area",
+                "about": "About"
             }
         }
     },
@@ -159,7 +252,8 @@ const resources = {
                 "didYouKnow": "Biliyor muydun?",
                 "animals": "Hayvanlar",
                 "notFound": "Kıta bulunamadı!",
-                "goBack": "Geri Dön"
+                "goBack": "Geri Dön",
+                "countries": "Ülkeler"
             },
             "continents": {
                 "na": {
@@ -265,6 +359,98 @@ const resources = {
                         "l11": "Güney Kutbu"
                     }
                 }
+            },
+            "countries": {
+                "usa": {
+                    "name": "Amerika Birleşik Devletleri",
+                    "capital": "Washington, D.C.",
+                    "population": "331 Milyon",
+                    "area": "9.8 Milyon km²",
+                    "description": "50 eyaletten oluşan, küresel ekonomik ve kültürel etkisiyle tanınan bir federal cumhuriyet."
+                },
+                "canada": {
+                    "name": "Kanada",
+                    "capital": "Ottawa",
+                    "population": "38 Milyon",
+                    "area": "9.9 Milyon km²",
+                    "description": "Toplam yüzölçümüne göre dünyanın ikinci büyük ülkesi, geniş vahşi doğası ve doğal güzellikleriyle ünlü."
+                },
+                "brazil": {
+                    "name": "Brezilya",
+                    "capital": "Brasília",
+                    "population": "214 Milyon",
+                    "area": "8.5 Milyon km²",
+                    "description": "Güney Amerika'nın en büyük ülkesi, Amazon Yağmur Ormanları'nın büyük kısmına ev sahipliği yapar."
+                },
+                "argentina": {
+                    "name": "Arjantin",
+                    "capital": "Buenos Aires",
+                    "population": "45 Milyon",
+                    "area": "2.7 Milyon km²",
+                    "description": "Tangosu, muhteşem sığır eti ve görkemli And Dağları ile tanınır."
+                },
+                "germany": {
+                    "name": "Almanya",
+                    "capital": "Berlin",
+                    "population": "83 Milyon",
+                    "area": "357.022 km²",
+                    "description": "Mühendisliği ve ekonomik gücüyle tanınan, zengin bir tarihe sahip önemli bir Avrupa gücü."
+                },
+                "france": {
+                    "name": "Fransa",
+                    "capital": "Paris",
+                    "population": "67 Milyon",
+                    "area": "551.695 km²",
+                    "description": "Sanatı, modası, gastronomisi ve ikonik Eyfel Kulesi ile dünya çapında ünlüdür."
+                },
+                "nigeria": {
+                    "name": "Nijerya",
+                    "capital": "Abuja",
+                    "population": "206 Milyon",
+                    "area": "923.768 km²",
+                    "description": "Afrika'nın en kalabalık ülkesi, büyük ekonomisi nedeniyle 'Afrika'nın Devi' olarak bilinir."
+                },
+                "egypt": {
+                    "name": "Mısır",
+                    "capital": "Kahire",
+                    "population": "102 Milyon",
+                    "area": "1 Milyon km²",
+                    "description": "Kuzeydoğu Afrika'yı Orta Doğu ile bağlayan, antik piramitlere ve Nil'e ev sahipliği yapan ülke."
+                },
+                "china": {
+                    "name": "Çin",
+                    "capital": "Pekin",
+                    "population": "1.4 Milyar",
+                    "area": "9.5 Milyon km²",
+                    "description": "Dünyanın en eski medeniyetlerinden biri ve yeryüzündeki en kalabalık ülke."
+                },
+                "india": {
+                    "name": "Hindistan",
+                    "capital": "Yeni Delhi",
+                    "population": "1.3 Milyar",
+                    "area": "3.2 Milyon km²",
+                    "description": "Dünyanın en büyük demokrasisi, çeşitli kültürü ve Taç Mahal ile ünlü."
+                },
+                "australia": {
+                    "name": "Avustralya",
+                    "capital": "Canberra",
+                    "population": "25 Milyon",
+                    "area": "7.6 Milyon km²",
+                    "description": "Hint ve Pasifik okyanuslarıyla çevrili, eşsiz yaban hayatıyla tanınan bir ülke ve kıta."
+                },
+                "newzealand": {
+                    "name": "Yeni Zelanda",
+                    "capital": "Wellington",
+                    "population": "5 Milyon",
+                    "area": "268.021 km²",
+                    "description": "Güneybatı Pasifik Okyanusu'nda, çarpıcı doğal manzaralarıyla bilinen bir ada ülkesi."
+                }
+            },
+            "countryLabels": {
+                "capital": "Başkent",
+                "population": "Nüfus",
+                "area": "Yüzölçümü",
+                "about": "Hakkında"
             }
         }
     }
