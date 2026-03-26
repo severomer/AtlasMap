@@ -142,7 +142,7 @@ export const continents: Record<string, Continent> = {
             { id: '11', name: 'Kaplan', emoji: '🐅', mapX: 75, mapY: 45 },
         ],
         landmarks: [
-            { id: 'l8', name: 'Çin Seddi', emoji: '🏯', mapX: 85, mapY: 28 },
+            { id: 'l8', name: 'Çin Seddi', emoji: '🧱', mapX: 85, mapY: 28 },
             { id: 'l9', name: 'Taç Mahal', emoji: '🕌', mapX: 72, mapY: 40 }
         ],
         countries: [
