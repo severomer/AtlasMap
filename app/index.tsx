@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
@@ -132,6 +133,20 @@ export default function Index() {
                             <Text style={styles.langEmoji}>🇹🇷</Text>
                             <Text style={styles.langText}>Türkçe</Text>
                             {(i18n.language === 'tr' || i18n.language.startsWith('tr')) && <Ionicons name="checkmark-circle" size={24} color="#4CAF50" />}
+                        </TouchableOpacity>
+
+                        <View style={{ width: '100%', height: 1, backgroundColor: '#E0E0E0', marginVertical: 10 }} />
+
+                        <TouchableOpacity
+                            style={styles.langOption}
+                            onPress={() => {
+                                setSettingsVisible(false);
+                                router.push('/privacy');
+                            }}
+                        >
+                            <Ionicons name="shield-checkmark-outline" size={24} color="#555" style={{ marginRight: 15 }} />
+                            <Text style={styles.langText}>{i18n.language === 'en' ? 'Privacy Policy' : 'Gizlilik Politikası'}</Text>
+                            <Ionicons name="chevron-forward" size={24} color="#CCC" />
                         </TouchableOpacity>
                     </View>
                 </Pressable>
